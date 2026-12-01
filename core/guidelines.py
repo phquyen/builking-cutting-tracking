@@ -146,3 +146,44 @@ DEFAULT_MEALS_PER_DAY = 3
 SIDE_PORTION_STEP = 0.5
 # Never suggest more than this many household portions of one side in a meal.
 SIDE_MAX_PORTIONS = 2.0
+
+# ---------------------------------------------------------------------------
+# Dynamic model: two-compartment energy balance (fat mass F, fat-free mass L), Step 2.
+# Simplified from: Hall KD, Sacks G, Chandramohan D, et al. Quantification of the effect
+#   of energy imbalance on bodyweight. Lancet. 2011;378(9793):826-837.
+#   doi:10.1016/S0140-6736(11)60812-X  (and its web appendix, which lists the constants).
+# Glycogen, extracellular water and the time lag on adaptive thermogenesis are left out.
+# ---------------------------------------------------------------------------
+
+# Energy density of body tissue, kcal per kg.
+# Source: Hall KD. What is the required energy deficit per unit weight loss?
+#   Int J Obes. 2008;32(3):573-576. doi:10.1038/sj.ijo.0803720
+# TODO(Quinn): verify 9400 / 1800 against Hall 2008.
+FAT_ENERGY_KCAL_PER_KG = 9400.0
+LEAN_ENERGY_KCAL_PER_KG = 1800.0
+
+# Forbes body-composition constant, kg. Forbes' curve L = 10.4*ln(F) + c gives the share of
+# an energy imbalance going to lean tissue: p = C / (C + F), C = 10.4 * rho_L / rho_F.
+# Sources: Forbes GB. Lean body mass-body fat interrelationships in humans.
+#   Nutr Rev. 1987;45(8):225-231. doi:10.1111/j.1753-4887.1987.tb02684.x
+#   Hall KD. Body fat and fat-free mass inter-relationships: Forbes's theory revisited.
+#   Br J Nutr. 2007;97(6):1059-1063. doi:10.1017/S0007114507691946
+# TODO(Quinn): verify 10.4 kg and the p = C/(C+F) form against Hall 2007, and the Forbes
+#   1987 journal/DOI details (Claude was unsure of them).
+FORBES_CONSTANT_KG = 10.4
+
+# Resting metabolic cost of tissue, kcal per kg per day. Source: Hall et al. 2011 appendix.
+# TODO(Quinn): verify 3.2 / 22 against Hall et al. 2011 web appendix.
+RMR_FAT_KCAL_PER_KG_DAY = 3.2
+RMR_LEAN_KCAL_PER_KG_DAY = 22.0
+
+# Energy cost of depositing / mobilising tissue, kcal per kg. Source: Hall et al. 2011 appendix.
+# TODO(Quinn): verify 180 / 230 against Hall et al. 2011 web appendix.
+DEPOSITION_FAT_KCAL_PER_KG = 180.0
+DEPOSITION_LEAN_KCAL_PER_KG = 230.0
+
+# Thermic effect of food and adaptive thermogenesis, each a fraction of the change in
+# intake from baseline (dimensionless). Source: Hall et al. 2011.
+# TODO(Quinn): verify 0.10 / 0.14 against Hall et al. 2011.
+BETA_TEF = 0.10
+BETA_AT = 0.14
