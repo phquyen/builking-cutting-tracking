@@ -132,3 +132,17 @@ INPUT_AGE_MAX = 100
 INPUT_HEIGHT_CM = (120.0, 230.0)
 INPUT_WEIGHT_KG = (35.0, 250.0)
 INPUT_BODY_FAT_PCT = (3.0, 60.0)
+
+# ---------------------------------------------------------------------------
+# Meal suggestions. Design choices (NOT physiological claims): they shape how side
+# dishes are proposed, not what is safe. Nutrient values and household portion weights
+# come from USDA FoodData Central SR Legacy (2018), stored in core/data/usda_foods.csv
+# and rebuilt by scripts/fetch_usda_foods.py.
+# ---------------------------------------------------------------------------
+
+DEFAULT_MEALS_PER_DAY = 3
+# Side portions are suggested in steps of half a USDA household portion (e.g. 0.5 cup rice)
+# so amounts stay practical rather than falsely precise.
+SIDE_PORTION_STEP = 0.5
+# Never suggest more than this many household portions of one side in a meal.
+SIDE_MAX_PORTIONS = 2.0

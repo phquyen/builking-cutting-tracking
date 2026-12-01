@@ -19,6 +19,9 @@ dev = ["pytest>=8", "ruff>=0.5"]
 [tool.setuptools]
 packages = ["core"]
 
+[tool.setuptools.package-data]
+core = ["data/*.csv"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "core"]
 addopts = "--doctest-modules"
